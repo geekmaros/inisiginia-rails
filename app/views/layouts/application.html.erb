@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <title><%= content_for(:title) || "Insignia" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,22 +25,20 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-  <p class="notice"><%= notice %></p>
-  <p class="alert"><%= alert %></p>
+  <body class="bg-offwhite">
+  <%= render "shared/notifications", resource: (defined?(resource) ? resource : nil) %>
 
-  <% if user_signed_in? %>
-    <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "px-3 py-2 bg-red-500" %>
-  <% else %>
-  <% link_to "Sign in ", new_user_session_path, class: "bg-teal-500 px-3 py-1 rounded" %>
-  <% end %>
 
-  <% link_to "Sign in ", new_user_session_path, class: "bg-teal-500 px-3 py-1 rounded text-red-600" %>
+ <div class="flex min-h-screen">
+   <%= render "shared/sidebar" %>
 
 
 
-  <main class="container mx-auto mt-28 px-5 flex">
-      <%= yield %>
-    </main>
+   <div>
+     <main class="container mx-auto mt-28 px-5 flex">
+       <%= yield %>
+     </main>
+   </div>
+ </div>
   </body>
 </html>
