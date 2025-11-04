@@ -1,13 +1,33 @@
 @import "tailwindcss";
 
 @plugin "daisyui"{
+    /*themes: light --default, dark --prefersdark;*/
     themes: light --default;
 }
+
+/*Light Theme*/
 @plugin "daisyui/theme"{
     default: true;
     --color-primary: #84D94D;
+
+
+    /* Background layers */
+    --color-bg-primary: #fff; /* Main app background */
+    --color-bg-offwhite: #FAFAFA; /* Cards, modals */
+    --color-bg-secondary: #F5F5F6; /* Inputs, hovered elements */
+
+
+
 }
 
+/*!*Dark Theme*!*/
+/*@plugin "daisyui/theme" {*/
+/*    name: "dark";*/
+/*    --color-primary: #4ADE80; !* example green *!*/
+
+/*}*/
+
+/*Colors that are custom and not in Daisy UI will be declared here*/
 @theme{
     --color-primary: #84D94D;
     --color-gray-90: #292D32;
@@ -16,8 +36,14 @@
     --color-gray-30: #A9ABAD;
     --color-gray-10: #D4D5D6;
 
-    /* Background layers */
-    --color-bg-primary: #fff; /* Main app background */
+    --color-pastel-orange-90: #FFB843;
+
+    --color-kiwi-90: #84D94D;
+
+
+    /*!* Background layers *!*/
+    --color-offwhite: #FAFAFA; /* Cards, modals */
+    --color-bg-secondary: #F5F5F6; /* Inputs, hovered elements */
 
 /*    Fonts*/
     --font-primary: 'Overused Grotesk', sans-serif;
@@ -88,6 +114,10 @@
 
     .auth-link{
         @apply text-primary font-semibold text-center text-sm leading-none;
+    }
+
+    .sidebar_link{
+        @apply p-[12px] w-full flex items-center text-base text-gray-70 rounded-xl font-medium hover:bg-primary transition-colors
     }
 
     .label{
