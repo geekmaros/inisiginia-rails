@@ -1,136 +1,144 @@
-
-<div data-sidebar-expanded-value="true" data-controller="sidebar" data-sidebar-target="sidebar_wrapper" class="w-[260px] transition-[width] flex flex-col duration-300 ease-in-out p-4 bg-offwhite rounded-2xl " >
-  <%# if user_signed_in? %>
-    <%#= button_to "Sign out", destroy_user_session_path, method: :delete, class: "px-3 py-2 bg-red-500" %>
-  <%# else %>
-    <%# link_to "Sign in ", new_user_session_path, class: "bg-teal-500 px-3 py-1 rounded" %>
-  <%# end %>
-
-  <%# link_to "Sign in ", new_user_session_path, class: "bg-teal-500 px-3 py-1 rounded text-red-600" %>
-
-  <div  class="sidebar_header flex items-center justify-between">
-    <div data-sidebar-target="logo" class="left flex items-center space-x-2.5 ">
-      <%= icon "logo", class: " " %>
-
-      <div class="badge  badge-md badge-warning text-gray-90 font-medium rounded-xl bg-pastel-orange-90">beta</div>
-    </div>
-
-<!--   <button data-action="click->sidebar#toggle" class="icon-wrapper p-2.5 bg-kiwi-90 rounded-xl w-[40px] h-[40px] flex items-center justify-center">-->
-     <%#= icon "drawer", class: "w-16 text-gray-90" %>
-<!--   </button>-->
-    <%= button_tag "", type: "button", data: {action: "click->sidebar#toggle"},  class: "icon-wrapper hover:bg-kiwi-90/80 cursor-pointer p-2.5 bg-kiwi-90 rounded-xl w-[40px] h-[40px] flex items-center justify-center" do %>
-      <%= icon "drawer", class: "w-16 text-gray-90" %>
-    <% end %>
+<div data-sidebar-expanded-value="true" data-controller="sidebar"  class="flex flex-col h-full relative ">
+  <div
+    data-sidebar-target="backdrop"
+    data-action="click->sidebar#closeMobileSidebar"
+    class="fixed inset-0 bg-black/40 hidden md:hidden z-40">
   </div>
 
-  <!-- Sidebar content goes here
-   -->
-  <nav class="sidebar_content mt-8">
-   <div class="sub-header">
-     <span data-sidebar-target="section_header" data-original-text="START CREATING" class="text-gray-50 font-medium text-xs uppercase ">START CREATING</span>
-     <span data-sidebar-target="section_header_icon" class="hidden text-center flex items-center justify-center">
-       <%= icon "dot", class: "w-2 h-2 text-gray-400" %>
-     </span>
-   </div>
-    <ul class="mt-4 space-y-4">
-      <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Dashboard Overview">
-        <%= link_to user_dashboard_path, class: "sidebar_link #{'bg-white font-black text-red-900' if current_page?(user_dashboard_path)}" do %>
+  <div data-sidebar-target="sidebar_wrapper"  class="fixed md:relative left-0 top-0 z-50 translate-x-[-100%] md:translate-x-0 w-[260px] transition-all h-full flex flex-col duration-300 ease-in-out p-4 bg-offwhite rounded-2xl " >
 
-          <%= icon "dashboard", class: "w-5 h-5" %>
-          <span data-sidebar-target="label" class="<%= 'font-semibold' if current_page?(user_dashboard_path) %> ml-[12px] opacity-100 text-inherit transition-opacity duration-200 ease-in-out ">Dashboard Overview</span>
-        <% end %>
-      </li>
+    <div  class="sidebar_header flex items-center justify-between">
+      <div data-sidebar-target="logo" class="left flex items-center space-x-2.5 ">
+        <%= icon "logo", class: " " %>
 
-      <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Card Management">
-        <%= link_to "#", class: "sidebar_link" do %>
-          <%= icon "card", class: "w-5 h-5" %>
-          <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Cards Management</span>
-        <% end %>
-      </li>
-    </ul>
+        <div class="badge  badge-md badge-warning text-gray-90 font-medium rounded-xl  bg-pastel-orange-90">beta</div>
+      </div>
 
-
-    <div class="sub-header mt-5">
-      <span data-sidebar-target="section_header" data-original-text="START CREATING" class="text-gray-50 font-medium text-xs uppercase ">General</span>
-      <span data-sidebar-target="section_header_icon" class="hidden text-center flex items-center justify-center">
-        <%= icon "dot", class: "w-2 h-2 text-gray-400" %>
-      </span>
+      <!--   <button data-action="click->sidebar#toggle" class="icon-wrapper p-2.5 bg-kiwi-90 rounded-xl w-[40px] h-[40px] flex items-center justify-center">-->
+      <%#= icon "drawer", class: "w-16 text-gray-90" %>
+      <!--   </button>-->
+      <%= button_tag "", type: "button", data: {action: "click->sidebar#toggle"},  class: " icon-wrapper hover:bg-kiwi-90/80 cursor-pointer p-2.5 bg-kiwi-90 rounded-xl w-[40px] h-[40px] flex items-center justify-center" do %>
+        <%= icon "drawer", class: "w-16 text-gray-90" %>
+      <% end %>
     </div>
 
-    <ul class="mt-4 space-y-4">
-      <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Contacts">
-        <%= link_to "#", class: "sidebar_link" do %>
-          <%= icon "contact", class: "w-5 h-5" %>
-          <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Contacts</span>
-        <% end %>
-      </li>
+    <!-- Sidebar content goes here
+     -->
+    <nav class="sidebar_content mt-8">
+      <div class="sub-header">
+        <span data-sidebar-target="section_header" data-original-text="START CREATING" class="text-gray-50 font-medium text-xs uppercase ">START CREATING</span>
+        <span data-sidebar-target="section_header_icon" class="hidden text-center flex items-center justify-center">
+          <%= icon "dot", class: "w-2 h-2 text-gray-400" %>
+        </span>
+      </div>
+      <ul class="mt-4 space-y-4">
+        <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Dashboard Overview">
+          <%= link_to user_dashboard_path, class: "sidebar_link #{'bg-white font-black text-red-900' if current_page?(user_dashboard_path)}" do %>
 
-      <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Background">
-        <%= link_to "#", class: "sidebar_link" do %>
-          <%= icon "background", class: "w-5 h-5" %>
-          <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Background</span>
-        <% end %>
-      </li>
+            <%= icon "dashboard", class: "w-5 h-5" %>
+            <span data-sidebar-target="label" class="<%= 'font-semibold' if current_page?(user_dashboard_path) %> ml-[12px] opacity-100 text-inherit transition-opacity duration-200 ease-in-out ">Dashboard Overview</span>
+          <% end %>
+        </li>
 
-      <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Email Signature">
-        <%= link_to "#", class: "sidebar_link" do %>
-          <%= icon "email", class: "w-5 h-5" %>
-          <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Email Signature</span>
-        <% end %>
-      </li>
-
-      <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Settings">
-        <%= link_to "#", class: "sidebar_link" do %>
-          <%= icon "cog", class: "w-5 h-5" %>
-          <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Settings</span>
-        <% end %>
-      </li>
-
-    </ul>
-
-    <div class="sub-header mt-5">
-      <span data-sidebar-target="section_header" data-original-text="START CREATING" class="text-gray-50 font-medium text-xs uppercase ">Other Tools</span>
-      <span data-sidebar-target="section_header_icon" class="hidden text-center flex items-center justify-center">
-        <%= icon "dot", class: "w-2 h-2 text-gray-400" %>
-      </span>
-    </div>
+        <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Card Management">
+          <%= link_to "#", class: "sidebar_link" do %>
+            <%= icon "card", class: "w-5 h-5" %>
+            <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Cards Management</span>
+          <% end %>
+        </li>
+      </ul>
 
 
-    <ul class="mt-4 space-y-4">
-      <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Affiliate Program">
-        <%= link_to "#", class: "sidebar_link" do %>
-          <%= icon "affiliate", class: "w-5 h-5" %>
-          <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Affiliate Program</span>
-        <% end %>
-      </li>
+      <div class="sub-header mt-5">
+        <span data-sidebar-target="section_header" data-original-text="START CREATING" class="text-gray-50 font-medium text-xs uppercase ">General</span>
+        <span data-sidebar-target="section_header_icon" class="hidden text-center flex items-center justify-center">
+          <%= icon "dot", class: "w-2 h-2 text-gray-400" %>
+        </span>
+      </div>
 
-      <li data-sidebar-target="link_tooltip" class="tooltip w-full tooltip-right" data-tip="Get Premium">
-        <%= link_to "#", class: "sidebar_link" do %>
-          <%= icon "premium", class: "w-5 h-5" %>
-          <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Get Premium</span>
-        <% end %>
-      </li>
+      <ul class="mt-4 space-y-4">
+        <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Contacts">
+          <%= link_to "#", class: "sidebar_link" do %>
+            <%= icon "contact", class: "w-5 h-5" %>
+            <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Contacts</span>
+          <% end %>
+        </li>
 
-    </ul>
+        <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Background">
+          <%= link_to "#", class: "sidebar_link" do %>
+            <%= icon "background", class: "w-5 h-5" %>
+            <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Background</span>
+          <% end %>
+        </li>
+
+        <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Email Signature">
+          <%= link_to "#", class: "sidebar_link" do %>
+            <%= icon "email", class: "w-5 h-5" %>
+            <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Email Signature</span>
+          <% end %>
+        </li>
+
+        <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Settings">
+          <%= link_to "#", class: "sidebar_link" do %>
+            <%= icon "cog", class: "w-5 h-5" %>
+            <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Settings</span>
+          <% end %>
+        </li>
+
+      </ul>
+
+      <div class="sub-header mt-5">
+        <span data-sidebar-target="section_header" data-original-text="START CREATING" class="text-gray-50 font-medium text-xs uppercase ">Other Tools</span>
+        <span data-sidebar-target="section_header_icon" class="hidden text-center flex items-center justify-center">
+          <%= icon "dot", class: "w-2 h-2 text-gray-400" %>
+        </span>
+      </div>
 
 
-  </nav>
+      <ul class="mt-4 space-y-4">
+        <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Affiliate Program">
+          <%= link_to "#", class: "sidebar_link" do %>
+            <%= icon "affiliate", class: "w-5 h-5" %>
+            <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Affiliate Program</span>
+          <% end %>
+        </li>
+
+        <li data-sidebar-target="link_tooltip" class="tooltip w-full tooltip-right" data-tip="Get Premium">
+          <%= link_to "#", class: "sidebar_link" do %>
+            <%= icon "premium", class: "w-5 h-5" %>
+            <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Get Premium</span>
+          <% end %>
+        </li>
+
+      </ul>
+
+
+    </nav>
 
     <div class="dropdown dropdown-right mt-auto ">
       <div tabindex="0" role="button" data-sidebar-target="link_tooltip" class="tooltip tooltip-right sidebar-footer w-full h-10 bg-white flex items-center justify-between py-4 px-3 rounded-xl shadow" data-tip="Account Settings">
         <div class="left flex items-center">
-            <%= icon "user_settings", class: "w-5 h-5" %>
-            <span data-sidebar-target="label" class="ml-[12px] opacity-100 font-medium text-gray-70 transition-opacity duration-200 ease-in-out">Account Settings</span>
-          </div>
-       <%= icon "unfold", class: "w-5 h-5" %>
-
+          <%= icon "user_settings", class: "w-5 h-5" %>
+          <span data-sidebar-target="label" class="ml-[12px] opacity-100 font-medium text-gray-70 transition-opacity duration-200 ease-in-out">Account Settings</span>
         </div>
-      <ul tabindex="-1" role="menu" aria-hidden="true" class="menu menu-md dropdown-content z-1  ml-2 -mt-5  w-48 shadow bg-offwhite rounded-xl">
-<!--        <li><%#= link_to "Profile", "#", class: "justify-between" do %>-->
-<!--          Profile-->
-<!--          <span class="badge badge-secondary">New</span>-->
-<!--        <%# end %></li>-->
+        <%= icon "unfold", class: "w-5 h-5" %>
+
+      </div>
+      <ul tabindex="-1" role="menu" aria-hidden="true" class="menu menu-md dropdown-content z-1  ml-2 -mt-5 w-36 md:w-48 shadow bg-offwhite rounded-xl">
+        <!--        <li><%#= link_to "Profile", "#", class: "justify-between" do %>-->
+        <!--          Profile-->
+        <!--          <span class="badge badge-secondary">New</span>-->
+        <!--        <%# end %></li>-->
         <li class="w-full rounded-lg bg-red-300"><%= button_to "Logout", destroy_user_session_path, method: :delete, class: "rounded-lg" %></li>
       </ul>
     </div>
+  </div>
+
+  <!-- Mobile sidebar button -->
+  <button
+    data-sidebar-target="mobile_sidebar_button"
+    data-action="click->sidebar#openMobileSidebar"
+    class="fixed top-4 left-4 z-[60] md:hidden bg-kiwi-90 p-3 rounded-xl text-gray-900 shadow-lg">
+    <%= icon "drawer", class: "w-6 h-6" %>
+  </button>
 </div>
