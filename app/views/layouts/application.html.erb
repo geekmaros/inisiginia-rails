@@ -25,16 +25,16 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-offwhite">
+  <body class="bg-white h-screen  overflow-hidden">
   <%= render "shared/notifications", resource: (defined?(resource) ? resource : nil) %>
 
 
- <div class="flex min-h-screen">
+ <div class="flex pt-6 pb-[18px] px-2 h-full">
    <%= render "shared/sidebar" %>
 
 
 
-   <div>
+   <div class="flex-1">
      <main class="container mx-auto mt-28 px-5 flex">
        <%= yield %>
      </main>

@@ -2,9 +2,6 @@ Rails.application.routes.draw do
   namespace :admin do
     get "dashboard/index"
   end
-  get "dashboard/show"
-  get "pages/home"
-  get "pages/dashboard"
   devise_for :users, path: "auth", path_names: { sign_in: "login", sign_out: "logout", sign_up: "register", confirmation: "verification" },
              controllers: { sessions: "users/sessions" }
 
