@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  color_palette: MyString
+  show_qr: false
+  template_style: MyString
+  card: one
+
+two:
+  color_palette: MyString
+  show_qr: false
+  template_style: MyString
+  card: two
