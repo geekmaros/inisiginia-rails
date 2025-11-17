@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :cards
   namespace :admin do
     get "dashboard/index"
   end
@@ -9,6 +10,8 @@ Rails.application.routes.draw do
   # to be created to use it.
   scope "app/:user_id" do
     get "dashboard", to: "dashboard#show", as: :user_dashboard
+    # get "card", to: "cards#index", as: :user_card
+    resources :cards, as: :user_card
     # resources :dashboard, only: [ :show ]
   end
 

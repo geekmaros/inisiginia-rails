@@ -31,6 +31,7 @@
 @theme{
     --color-primary: #84D94D;
     --color-gray-90: #292D32;
+    --color-gray-80: #3E4247;
     --color-gray-70: #54575B;
     --color-gray-50: #7F8184;
     --color-gray-30: #A9ABAD;
@@ -47,6 +48,9 @@
 
 /*    Fonts*/
     --font-primary: 'Overused Grotesk', sans-serif;
+
+/*    Border*/
+
 }
 
 .dark {
@@ -76,6 +80,8 @@
 
     /* Font */
     --font-primary: 'Overused Grotesk', sans-serif;
+
+/*    Border*/
 }
 
 
@@ -95,6 +101,13 @@
 @layer utilities {
     .auth-bg {
         background-image: url('auth-bg.png');
+    }
+
+    .border-dash-3 {
+        border-style: dashed;
+        border-width: 1px;       /* or whatever thickness Figma shows */
+        border-color: #D9D9D9;   /* adjust as needed */
+        border-radius: 12px;     /* optional */;
     }
 
     .auth-title{
@@ -136,6 +149,7 @@
     .text-error{
         @apply text-xs text-red-500 font-medium;
     }
+
 
 
 }

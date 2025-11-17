@@ -3,7 +3,13 @@
     <%= @form.label @attribute, @label, class: "label mb-2" %>
   <% end %>
   <% input_classes = ["input", ("input-error" if has_error?), @custom_class.presence].compact.join(" ") %>
-  <%= @form.send("#{@type}_field", @attribute,
+  <% method_name =
+       if @type.to_s == "text_area"
+         :text_area
+       else
+         :"#{@type}_field"
+       end %>
+  <%= @form.send(method_name, @attribute,
                  {
                    class: input_classes,
                    placeholder: @placeholder,
