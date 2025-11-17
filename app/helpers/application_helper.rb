@@ -1,7 +1,11 @@
 module ApplicationHelper
-  def icon(name, variant: :outline, path: nil, class_name: nil, title: nil, **options)
+  def icon(name, variant: :outline, folder: nil, path: nil, class_name: nil, title: nil, **options)
     title ||= name.to_s.underscore.humanize
-    path ||= "icons/#{variant}/#{name}.svg"
+    path ||= if folder
+               "icons/#{folder}/#{name}.svg"
+    else
+               "icons/#{variant}/#{name}.svg"
+    end
 
     options[:title] = title
     options[:aria] = true

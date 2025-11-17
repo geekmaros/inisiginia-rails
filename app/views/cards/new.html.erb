@@ -1,9 +1,124 @@
-<% content_for :title, "New card" %>
 
-<div class="md:w-2/3 w-full">
-  <h1 class="font-bold text-4xl">New card</h1>
+<div class="w-full">
+  <%#= render "shared/appnav", subpage_title: "Cards"%>
 
-  <%= render "form", card: @card %>
+  <div class="three-column-div md:flex md:flex-row">
+    <div class="link-to-card flex-1  md:w-[430px] h-10  rounded-tl-2xl border-b border-[#E7E7E7] border-[0.5px]">
+      <div class="header px-6 py-2">
+        <span class="font-medium text-gray-90 text-sm">Add Links to Card</span>
+      </div>
 
-  <%= link_to "Back to cards", cards_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+      <div class="links-wrapper p-6 grid grid-cols-4 gap-8 place-items-center">
+
+        <% card_link_items.each do |item| %>
+          <div class="w-[85px] h-[81px] flex flex-col items-center py-3 px-2 border-dash-3 border-dasheds border-[0.5px] border-[#D4D5D6] rounded-xl">
+            <%= icon item[:icon], folder: "links", class: "w-6 h-6  text-gray-90" %>
+            <span class="text-xs font-medium text-gray-80 mt-4"><%= item[:label] %></span>
+          </div>
+        <% end %>
+
+
+      </div>
+
+    </div>
+    <div class="card-preview  md:w-[448px] h-10 border-b border-[#E7E7E7] border-[0.5px]">
+      <div class="header px-6 py-2 text-center">
+        <span class="font-medium text-gray-90 text-sm text-center">My new office card</span>
+      </div>
+    </div>
+    <div class="card-settings flex-1 md:w-[430px] h-10 rounded-tr-2xl border-b border-[#E7E7E7] border-[0.5px">
+      <div class="header px-6 py-2 text-left">
+        <span class="font-medium text-gray-90 text-sm ">Customize Card Elements</span>
+      </div>
+      <%= form_with(model: @card, local: true)  do |f| %>
+      <div class="tabs-section">
+        <!-- name of each tab group should be unique -->
+        <div class="tabs tabs-box flex items-center bg-[#FBFBFB] pt-4 ">
+          <input type="radio" name="my_tabs_6" class="tab text-sm w-4/12 font-medium text-gray-70 checked:rounded-lg checked:font-semibold checked:border-[0.3px] checked:border-[#E7E7E7] checked:bg-white checked:shadow-md" aria-label="Basic Details" checked="checked"  />
+          <div class="tab-content bg-base-100 border-base-300 px-6 py-8">
+
+
+              <%= render InputComponent.new(form: f, model: @card ,label: :name, type: "text", attribute: :name, custom_class: "mb-4", options: {
+                autofocus: true,
+                autocomplete: "name",
+                placeholder: "John Doe",
+              }, external_error_message: @card.errors[:name].first ) %>
+
+
+            <%= render InputComponent.new(form: f, model: @card ,label: :prefix, type: "text", attribute: :prefix, custom_class: "mb-4", options: {
+              placeholder: "Dr.",
+            }, external_error_message: @card.errors[:prefix].first) %>
+
+            <%= render InputComponent.new(form: f, model: @card ,label: :suffix, type: "text", attribute: :suffix, custom_class: "mb-4", options: {
+              placeholder: "(Ph.D)",
+            }, external_error_message: @card.errors[:suffix].first) %>
+
+            <%= render InputComponent.new(form: f, model: @card ,label: :accreditation, type: "text", attribute: :accreditation, custom_class: "mb-4", options: {
+              placeholder: "MBA",
+            }, external_error_message: @card.errors[:accreditation].first) %>
+
+            <%= render InputComponent.new(form: f, model: @card ,label: :title, type: "text", attribute: :title, custom_class: "mb-4", options: {
+              placeholder: "Software Engineer",
+            }, external_error_message: @card.errors[:title].first) %>
+
+            <%= render InputComponent.new(form: f, model: @card ,label: :department, type: "text", attribute: :department, custom_class: "mb-4", options: {
+              placeholder: "Engineering",
+            }, external_error_message: @card.errors[:department].first) %>
+
+            <%= render InputComponent.new(form: f, model: @card ,label: :company, type: "text", attribute: :company, custom_class: "mb-4", options: {
+              placeholder: "Tech Corp",
+            }, external_error_message: @card.errors[:company].first) %>
+
+            <%= render InputComponent.new(form: f, model: @card ,label: :bio, type: "text_area", attribute: :bio, custom_class: "mb-4 h-32", options: {
+              placeholder: "A brief bio about yourself",
+              rows: 5,
+            }, external_error_message: @card.errors[:bio].first) %>
+
+
+
+
+            <!-- USER ID HIDDEN FIELD -->
+              <%= render InputComponent.new(form: f, model: @card ,label: "", type: "hidden", attribute: :user_id, custom_class: "mb-4 hidden", options: {
+                autofocus: true,
+                autocomplete: "name",
+
+                value: current_user.id
+              }, external_error_message: flash[:alert]) %>
+
+
+            <!-- SUBMIT BUTTON-->
+              <div class="inline">
+                <%= f.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+              </div>
+
+
+
+          </div>
+
+          <input type="radio" name="my_tabs_6" class="tab text-sm w-4/12  font-medium text-gray-70 checked:rounded-lg checked:font-semibold checked:border-[0.3px] checked:border-[#E7E7E7] checked:bg-white checked:shadow-md" aria-label="Links" />
+          <div class="tab-content bg-base-100 border-base-300 px-6 py-8">
+
+            <div class="sortable-wrapper">
+              <div class="link-wrapper max-w-[382px] w-full rounded-xl bg-white border-[#E7E7E7] border-[0.5px]">
+
+              </div>
+            </div>
+          </div>
+
+          <input type="radio" name="my_tabs_6" class="tab text-sm w-4/12  font-medium text-gray-70 checked:rounded-lg checked:font-semibold checked:border-[0.3px] checked:border-[#E7E7E7] checked:bg-white checked:shadow-md" aria-label="Customize" />
+          <div class="tab-content bg-base-100 border-base-300 p-6">Tab content 3</div>
+        </div>
+
+      </div>
+      <!-- end of tabs -->
+      <% end %>
+    </div>
+  </div>
+
+  <div class=" w-full hidden">
+    <%= render "form", card: @card %>
+
+    <%= link_to "Back to cards", user_card_index_path(current_user), class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+  </div>
+
 </div>

@@ -33,15 +33,15 @@
       </div>
       <ul class="mt-4 space-y-4">
         <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Dashboard Overview">
-          <%= link_to user_dashboard_path, class: "sidebar_link #{'bg-white font-black text-red-900' if current_page?(user_dashboard_path)}" do %>
+          <%= link_to user_dashboard_path(current_user), class: "sidebar_link #{'bg-white font-black text-red-900' if current_page?(user_dashboard_path(current_user))}" do %>
 
             <%= icon "dashboard", class: "w-5 h-5" %>
-            <span data-sidebar-target="label" class="<%= 'font-semibold' if current_page?(user_dashboard_path) %> ml-[12px] opacity-100 text-inherit transition-opacity duration-200 ease-in-out ">Dashboard Overview</span>
+            <span data-sidebar-target="label" class="<%= 'font-semibold' if current_page?(user_dashboard_path(current_user)) %> ml-[12px] opacity-100 text-inherit transition-opacity duration-200 ease-in-out ">Dashboard Overview</span>
           <% end %>
         </li>
 
         <li data-sidebar-target="link_tooltip" class="tooltip tooltip-right w-full" data-tip="Card Management">
-          <%= link_to "#", class: "sidebar_link" do %>
+          <%= link_to user_card_index_path(current_user),class: "sidebar_link #{'bg-white font-black text-red-900' if current_page?(user_card_index_path(current_user))}" do %>
             <%= icon "card", class: "w-5 h-5" %>
             <span data-sidebar-target="label" class="ml-[12px] opacity-100 transition-opacity duration-200 ease-in-out">Cards Management</span>
           <% end %>

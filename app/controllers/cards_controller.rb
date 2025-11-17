@@ -28,6 +28,7 @@ class CardsController < ApplicationController
         format.html { redirect_to @card, notice: "Card was successfully created." }
         format.json { render :show, status: :created, location: @card }
       else
+        flash.now[:alert] = @card.errors.full_messages
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @card.errors, status: :unprocessable_entity }
       end
